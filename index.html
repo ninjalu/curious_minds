@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curious Minds - Safe AI Learning for Primary School Children</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sunshine: #FFD93D;
+            --coral: #FF6B6B;
+            --sky: #4ECDC4;
+            --lavender: #A78BFA;
+            --cream: #FFF8E7;
+            --warm-white: #FFFDF9;
+            --deep-navy: #1E293B;
+            --soft-gray: #64748B;
+            --trust-green: #22C55E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--cream);
+            color: var(--deep-navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Floating shapes background */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--sunshine);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--sky);
+            bottom: 20%;
+            left: -80px;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--lavender);
+            top: 40%;
+            right: 5%;
+            animation-delay: -10s;
+        }
+
+        .shape-4 {
+            width: 180px;
+            height: 180px;
+            background: var(--coral);
+            bottom: -50px;
+            right: 20%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(30px) rotate(-5deg); }
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 248, 231, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--lavender) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--trust-green);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .trust-badge svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 0 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 540px;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--lavender);
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.25rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--deep-navy);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, var(--sunshine) 0%, var(--sunshine) 100%);
+            background-size: 100% 40%;
+            background-position: 0 90%;
+            background-repeat: no-repeat;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--soft-gray);
+            margin-bottom: 32px;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .chat-bubble {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .chat-avatar.ai {
+            background: linear-gradient(135deg, var(--sky), var(--lavender));
+        }
+
+        .chat-avatar.child {
+            background: var(--sunshine);
+        }
+
+        .chat-message {
+            background: #F1F5F9;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border-top-left-radius: 4px;
+            font-size: 0.9375rem;
+            max-width: 280px;
+        }
+
+        .chat-message.ai-msg {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.15), rgba(167, 139, 250, 0.15));
+            border-top-left-radius: 16px;
+            border-top-right-radius: 4px;
+        }
+
+        .subjects-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .subject-tag {
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        .subject-tag.maths { background: rgba(255, 107, 107, 0.2); color: #DC2626; }
+        .subject-tag.language { background: rgba(78, 205, 196, 0.2); color: #0D9488; }
+        .subject-tag.science { background: rgba(167, 139, 250, 0.2); color: #7C3AED; }
+        .subject-tag.speaking { background: rgba(255, 217, 61, 0.3); color: #B45309; }
+
+        /* Form */
+        .signup-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .signup-form input[type="email"] {
+            flex: 1;
+            min-width: 240px;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .signup-form input[type="email"]:focus {
+            outline: none;
+            border-color: var(--sky);
+            box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.15);
+        }
+
+        .signup-form button {
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--coral) 0%, #E11D48 100%);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(255, 107, 107, 0.35);
+        }
+
+        .signup-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 107, 107, 0.4);
+        }
+
+        .form-note {
+            margin-top: 12px;
+            font-size: 0.875rem;
+            color: var(--soft-gray);
+        }
+
+        /* Safety Section */
+        .safety {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .safety-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+            border: 2px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .safety-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .safety-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--trust-green);
+            margin-bottom: 16px;
+        }
+
+        .safety-header h2 {
+            font-size: 1.75rem;
+            color: var(--deep-navy);
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .safety-item {
+            text-align: center;
+        }
+
+        .safety-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 1.5rem;
+        }
+
+        .safety-item h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .safety-item p {
+            font-size: 0.875rem;
+            color: var(--soft-gray);
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--lavender);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            color: var(--deep-navy);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card:nth-child(1) .feature-icon { background: rgba(255, 217, 61, 0.25); }
+        .feature-card:nth-child(2) .feature-icon { background: rgba(78, 205, 196, 0.2); }
+        .feature-card:nth-child(3) .feature-icon { background: rgba(167, 139, 250, 0.2); }
+        .feature-card:nth-child(4) .feature-icon { background: rgba(255, 107, 107, 0.2); }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--soft-gray);
+            font-size: 0.9375rem;
+        }
+
+        /* Subjects */
+        .subjects {
+            padding: 60px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subjects-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .subject-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 100px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .subject-pill span {
+            font-size: 1.5rem;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, var(--deep-navy) 0%, #334155 100%);
+            border-radius: 32px;
+            padding: 64px 48px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 217, 61, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-card h2 {
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            margin-bottom: 16px;
+        }
+
+        .cta-card p {
+            font-size: 1.125rem;
+            opacity: 0.8;
+            margin-bottom: 32px;
+        }
+
+        .cta-card .signup-form {
+            justify-content: center;
+        }
+
+        .cta-card input[type="email"] {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .cta-card input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .cta-card input[type="email"]:focus {
+            border-color: var(--sunshine);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--soft-gray);
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .safety-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .safety-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .safety-card {
+                padding: 32px 24px;
+            }
+
+            .cta-card {
+                padding: 48px 24px;
+            }
+
+            .trust-badge {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">🧠</div>
+                <span class="logo-text">Curious Minds</span>
+            </a>
+            <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Child-Safe AI
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="hero-tag">✨ For Ages 5-11</div>
+                        <h1>Learning That Sparks <span class="highlight">Curiosity</span> & Confidence</h1>
+                        <p class="hero-subtitle">A safe, interactive AI companion that helps your child explore maths, languages, science—and builds the confidence to speak up.</p>
+                        <form class="signup-form" action="https://formspree.io/f/xdaanjwj" method="POST">
+                            <input type="email" name="email" placeholder="Enter your email" required>
+                            <button type="submit">Join Waitlist</button>
+                        </form>
+                        <p class="form-note">🔒 No spam. We'll only email when we launch.</p>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-card">
+                            <div class="chat-bubble">
+                                <div class="chat-avatar child">👧</div>
+                                <div class="chat-message">Why is the sky blue?</div>
+                            </div>
+                            <div class="chat-bubble" style="flex-direction: row-reverse;">
+                                <div class="chat-avatar ai">🌟</div>
+                                <div class="chat-message ai-msg">Great question! When sunlight hits tiny bits of air, blue light bounces around more than other colours. Shall we do a fun experiment to see this?</div>
+                            </div>
+                            <div class="subjects-row">
+                                <span class="subject-tag maths">🔢 Maths</span>
+                                <span class="subject-tag language">🌍 Languages</span>
+                                <span class="subject-tag science">🔬 Science</span>
+                                <span class="subject-tag speaking">🎤 Speaking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="safety">
+            <div class="container">
+                <div class="safety-card">
+                    <div class="safety-header">
+                        <div class="safety-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            Built for Safety First
+                        </div>
+                        <h2>Peace of Mind for Parents</h2>
+                    </div>
+                    <div class="safety-grid">
+                        <div class="safety-item">
+                            <div class="safety-icon">👁️</div>
+                            <h3>Full Visibility</h3>
+                            <p>See every conversation in your parent dashboard</p>
+                        </div>
+                        <div class="safety-item">
+                            <div class="safety-icon">🛡️</div>
+                            <h3>Content Filtering</h3>
+                            <p>Age-appropriate responses, always on topic</p>
+                        </div>
+                        <div class="safety-item">
+                            <div class="safety-icon">⏰</div>
+                            <h3>Time Controls</h3>
+                            <p>Set daily limits that work for your family</p>
+                        </div>
+                        <div class="safety-item">
+                            <div class="safety-icon">🇬🇧</div>
+                            <h3>UK Data Protection</h3>
+                            <p>ICO-compliant, data stays in the UK</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">How It Works</div>
+                    <h2 class="section-title">Learning That Feels Like Play</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Conversational Learning</h3>
+                        <p>Your child asks questions naturally, just like talking to a patient teacher who never runs out of time.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Adapts to Them</h3>
+                        <p>The AI adjusts to your child's pace and learning style—more practice where needed, moving on when ready.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎤</div>
+                        <h3>Confidence Building</h3>
+                        <p>Practice presenting ideas, explaining thoughts, and speaking clearly—skills school doesn't always teach.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Progress You Can See</h3>
+                        <p>Weekly reports show what your child is learning and where they're growing most.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="subjects">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">Subjects</div>
+                    <h2 class="section-title">From Times Tables to Talking With Confidence</h2>
+                </div>
+                <div class="subjects-showcase">
+                    <div class="subject-pill"><span>🔢</span> Maths</div>
+                    <div class="subject-pill"><span>📖</span> Reading</div>
+                    <div class="subject-pill"><span>🔬</span> Science</div>
+                    <div class="subject-pill"><span>🌍</span> Languages</div>
+                    <div class="subject-pill"><span>🎤</span> Public Speaking</div>
+                    <div class="subject-pill"><span>💡</span> Critical Thinking</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-card">
+                    <h2>Be First to Know When We Launch</h2>
+                    <p>Join parents building confident, curious learners.</p>
+                    <form class="signup-form" action="https://formspree.io/f/xdaanjwj" method="POST">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Get Early Access</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Curious Minds. Designed with 💛 for curious kids and cautious parents.</p>
+        </div>
+    </footer>
+</body>
+</html>
